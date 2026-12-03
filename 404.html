@@ -1,20 +1,23 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Page Not Found</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
 
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-2GK9KY243"></script>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2GK9KY243P"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
+
+        gtag('config', 'G-2GK9KY243P');
 
         gtag('event', 'page_not_found', {
-            requested_path: window.location.pathname
+            requested_path: window.location.pathname,
+            http_status: 404
         });
     </script>
 </head>
