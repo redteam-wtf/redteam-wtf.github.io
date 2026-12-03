@@ -1,17 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-    <meta name="description" content="Empty Page">
+
+    <title>Empty Page</title>
+
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2GK9KY243P"></script>
+
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        const GA_ID = 'G-2GK9KY243P';
+        const HTTP_STATUS = 200;
+
+        const currentURL = new URL(window.location.href);
+        const referrer = document.referrer
+            ? new URL(document.referrer)
+            : null;
+
+        // Exclude query strings and fragments from reported URLs
+        const pageLocation = currentURL.origin + currentURL.pathname;
+        const pageReferrer = referrer ? referrer.origin : '';
+
+        gtag('js', new Date());
+
+        gtag('config', GA_ID, {
+            page_location: pageLocation,
+            page_referrer: pageReferrer,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+        });
+
+        const requestDetails = {
+            requested_path: currentURL.pathname,
+            requested_host: currentURL.hostname,
+            request_protocol: currentURL.protocol.replace(':', ''),
+
+            referrer_host: referrer
+                ? referrer.hostname
+                : '(unknown)',
+
+            referrer_present: referrer ? 'yes' : 'no',
+
+            http_status: HTTP_STATUS,
+            query_present: currentURL.search ? 'yes' : 'no',
+            fragment_present: currentURL.hash ? 'yes' : 'no',
+
+            client_timezone: Intl.DateTimeFormat()
+                .resolvedOptions().timeZone,
+
+            page_type: 'valid_page'
+        };
+
+        // Log endpoint access
+        gtag('event', 'endpoint_access', requestDetails);
+
+    </script>
 </head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-2GK9KY243P"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
 <body>
     <h1>Empty Page</h1>
 </body>
