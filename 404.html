@@ -4,25 +4,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>404 - Page Not Found</title>
 
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-2GK9KY243P"></script>
+
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
+
+        const GA_ID = 'G-2GK9KY243P';
+        const HTTP_STATUS = 404;
+
+        const currentURL = new URL(window.location.href);
+        const referrer = document.referrer
+            ? new URL(document.referrer)
+            : null;
+
+        // Exclude query strings and fragments from reported URLs
+        const pageLocation = currentURL.origin + currentURL.pathname;
+        const pageReferrer = referrer ? referrer.origin : '';
+
         gtag('js', new Date());
 
-        gtag('config', 'G-2GK9KY243P');
-
-        gtag('event', 'page_not_found', {
-            requested_path: window.location.pathname,
-            http_status: 404
+        gtag('config', GA_ID, {
+            page_location: pageLocation,
+            page_referrer: pageReferrer,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
         });
+
+        const requestDetails = {
+            requested_path: currentURL.pathname,
+            requested_host: currentURL.hostname,
+            request_protocol: currentURL.protocol.replace(':', ''),
+
+            referrer_host: referrer
+                ? referrer.hostname
+                : '(unknown)',
+
+            referrer_present: referrer ? 'yes' : 'no',
+
+            http_status: HTTP_STATUS,
+            query_present: currentURL.search ? 'yes' : 'no',
+            fragment_present: currentURL.hash ? 'yes' : 'no',
+
+            client_timezone: Intl.DateTimeFormat()
+                .resolvedOptions().timeZone,
+
+            page_type: 'not_found'
+        };
+
+        // Log all endpoint accesses
+        gtag('event', 'endpoint_access', requestDetails);
+
+        // Log nonexistent endpoints separately
+        gtag('event', 'page_not_found', requestDetails);
+
     </script>
 </head>
+
 <body>
     <h1>404 - Page Not Found</h1>
+    <p>The requested page does not exist.</p>
     <a href="/">Return to homepage</a>
 </body>
 </html>
